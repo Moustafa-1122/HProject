@@ -13,7 +13,12 @@ export async function GET(request: NextRequest) {
     const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
     const configuredHostname = configuredSiteUrl ? new URL(configuredSiteUrl).hostname : "";
     const isLocalhost = ["localhost", "127.0.0.1", "[::1]"].includes(configuredHostname);
-    const siteUrl = configuredSiteUrl && !isLocalhost ? configuredSiteUrl : request.nextUrl.origin;
+    const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0].trim();
+    const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0].trim();
+    const requestOrigin = forwardedHost
+      ? `${forwardedProto === "http" ? "http" : "https"}://${forwardedHost}`
+      : request.nextUrl.origin;
+    const siteUrl = configuredSiteUrl && !isLocalhost ? configuredSiteUrl : requestOrigin;
     const png = await QrService.generatePng(siteUrl);
 
     return new NextResponse(new Uint8Array(png), {
