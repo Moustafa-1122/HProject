@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/sonner";
-
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "لوحة التحكم",
   robots: { index: false, follow: false },
