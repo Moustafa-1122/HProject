@@ -1,16 +1,48 @@
+
 generator client {
   provider = "prisma-client"
-  output = "../app/generated/prisma"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
-  provider  = "postgresql"
+  provider = "postgresql"
 }
 
+model Owner {
+  id           String  @id @default(cuid())
+  email        String  @unique
+  passwordHash String
+  businessName String
+  bio          String?
+  phone        String?
+  whatsapp     String?
+  logoUrl      String?
+}
 
-model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
+model Category {
+  id       String    @id @default(cuid())
+  name     String
+  slug     String    @unique
+  projects Project[]
+}
+
+model Project {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  slug        String    @unique
+  isPublished Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id])
+  images      Image[]
+}
+
+model Image {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url       String
+  isCover   Boolean @default(false)
+  sortOrder Int     @default(0)
 }
