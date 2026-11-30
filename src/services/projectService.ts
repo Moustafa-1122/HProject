@@ -13,11 +13,12 @@ import { logError } from "../lib/logger";
 const PAGE_SIZE = 12;
 
 export class ProjectService {
-  static async getPublishedProjects(query: { category?: string; page: number }) {
+  static async getPublishedProjects(query: { category?: string; page?: number }) {
+    const isPaged = query.page !== undefined;
     const projects = await projectRepository.findPublished({
       categorySlug: query.category,
-      skip: (query.page - 1) * PAGE_SIZE,
-      take: PAGE_SIZE,
+      skip: isPaged ? ((query.page as number) - 1) * PAGE_SIZE : undefined,
+      take: isPaged ? PAGE_SIZE : undefined,
     });
 
     return projects.map((p) => ({

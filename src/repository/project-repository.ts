@@ -1,7 +1,7 @@
 import prisma from "../lib/db";
 
 export class projectRepository {
-  static async findPublished(params: { categorySlug?: string; skip: number; take: number }) {
+  static async findPublished(params: { categorySlug?: string; skip?: number; take?: number }) {
     return prisma.project.findMany({
       where: {
         isPublished: true,

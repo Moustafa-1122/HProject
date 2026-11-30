@@ -41,7 +41,6 @@ async function Home({
     CategoryService.getPublicCategories(),
     ProjectService.getPublishedProjects({
       category,
-      page: 1,
     }),
   ]);
 
